@@ -1,6 +1,0 @@
-{%- comment -%} Tempo de leitura: {% include reading_time.html content=page.content %} {%- endcomment -%}
-{%- assign rt_words = include.content | strip_html | number_of_words -%}
-{%- assign rt_wpm = site.words_per_minute | default: 200 -%}
-{%- assign rt_min = rt_words | plus: rt_wpm | minus: 1 | divided_by: rt_wpm -%}
-{%- if rt_min < 1 -%}{%- assign rt_min = 1 -%}{%- endif -%}
-{{ rt_min }} min de leitura
