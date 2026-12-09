@@ -1,0 +1,47 @@
+// Listas simples, sem cartões: linhas separadas por linha pontilhada
+.entry-list { display: flex; flex-direction: column; }
+
+.entry {
+  position: relative; padding: 1.1rem 0; border-bottom: 1px dotted var(--line-strong);
+  &:last-child { border-bottom: 0; }
+
+  .entry-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 0.7rem; margin-bottom: 0.3rem; }
+  .entry-date { font-size: 0.72rem; color: var(--muted); }
+
+  .entry-title {
+    margin: 0; font-weight: 400; font-size: 1.02rem; line-height: 1.4;
+    a { color: var(--heading); text-decoration: none; }
+    a::after { content: ""; position: absolute; inset: 0; }
+  }
+  &:hover .entry-title a { color: var(--hover); }
+
+  .entry-desc { margin: 0.4rem 0 0; max-width: 46rem; color: var(--text-soft); font-size: 0.85rem; line-height: 1.65; }
+  .entry-meta {
+    display: flex; flex-wrap: wrap; margin: 0.5rem 0 0; font-size: 0.7rem; color: var(--muted);
+    span + span::before { content: "|"; margin: 0 0.6rem; color: var(--line-strong); }
+  }
+}
+
+.feature-grid { display: grid; gap: 0; grid-template-columns: 1fr; border: 1px dotted var(--line-strong); }
+@include up($bp-md) { .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.entry-feature {
+  padding: 1.1rem 1.2rem; border-bottom: 1px dotted var(--line-strong); display: flex; flex-direction: column;
+  &:last-child { border-bottom: 0; }
+  @include up($bp-md) { border-bottom: 0; border-right: 1px dotted var(--line-strong); &:last-child { border-right: 0; } }
+  &:hover { background: var(--accent-soft); }
+  .entry-title { font-size: 0.98rem; }
+  .entry-meta { margin-top: auto; padding-top: 0.8rem; }
+}
+
+.section-grid { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); border: 1px dotted var(--line-strong); }
+.section-card {
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem 1.2rem;
+  border-right: 1px dotted var(--line-strong); border-bottom: 1px dotted var(--line-strong);
+  margin: 0 -1px -1px 0; text-decoration: none; color: var(--text);
+  &:hover { background: var(--accent-soft); color: var(--text); }
+  .section-card-name { display: flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; color: var(--heading);
+    &::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--type-color); } }
+  &:hover .section-card-name { color: var(--hover); }
+  .section-card-desc { font-size: 0.78rem; color: var(--text-soft); line-height: 1.6; }
+  .section-card-count { margin-top: auto; padding-top: 0.4rem; font-size: 0.7rem; color: var(--muted); }
+}

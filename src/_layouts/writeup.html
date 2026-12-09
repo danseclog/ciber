@@ -1,0 +1,25 @@
+---
+layout: post
+---
+{%- comment -%}
+  Write-up de máquina/laboratório. Front matter reconhecido (todos opcionais):
+    platform: "Hack The Box"     os: Linux     difficulty: Fácil|Média|Difícil|Insana
+    tools: [nmap, gobuster]      link: https://…   (página oficial da máquina/sala)
+{%- endcomment -%}
+{%- if page.platform or page.os or page.difficulty or page.tools or page.link %}
+<aside class="writeup-meta" aria-label="Ficha técnica">
+  <dl>
+    {%- if page.platform %}<div><dt>Plataforma</dt><dd>{{ page.platform }}</dd></div>{% endif %}
+    {%- if page.os %}<div><dt>Sistema</dt><dd>{{ page.os }}</dd></div>{% endif %}
+    {%- if page.difficulty %}<div><dt>Dificuldade</dt><dd><span class="chip diff diff-{{ page.difficulty | slugify: 'latin' }}">{{ page.difficulty }}</span></dd></div>{% endif %}
+    {%- if page.tools %}<div><dt>Ferramentas</dt><dd>{{ page.tools | join: ", " }}</dd></div>{% endif %}
+    {%- if page.link %}<div><dt>Referência</dt><dd><a href="{{ page.link }}" rel="noopener">Página oficial</a></dd></div>{% endif %}
+  </dl>
+</aside>
+{%- endif %}
+
+{{ content }}
+
+<aside class="callout warning ethics" role="note">
+  <p><strong>Uso ético.</strong> Este material é educacional e descreve ambientes de laboratório autorizados. Não aplique estas técnicas em sistemas sem permissão explícita.</p>
+</aside>

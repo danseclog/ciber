@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{%- assign hm_all = site.documents | sort: "date" | reverse -%}
+{%- assign hm_feat = hm_all | where: "featured", true -%}
+{%- assign hm_feat_n = 3 -%}
+{%- assign hm_recent_n = 6 -%}
+{%- assign hm_tags = hm_all | map: "tags" | join: "," | split: "," | where_exp: "t", "t != ''" -%}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+      <h1>{{ page.headline }}</h1>
+      <p class="lead">{{ page.intro }}</p>
+      <p class="hero-cta">
+        <a class="btn btn-primary" href="{{ '/blog/' | relative_url }}">Ler o blog {% include icon.html name="arrow-right" %}</a>
+        <a class="btn" href="{{ '/sobre/' | relative_url }}">Sobre o projeto</a>
+      </p>
+    </div>
+
+    {%- if page.now %}
+    <aside class="now" aria-labelledby="now-title">
+      <h2 id="now-title" class="now-title">Estudando agora</h2>
+      <ul>
+        {%- for item in page.now %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      {%- if page.now_updated %}<p class="now-foot">Atualizado em {{ page.now_updated }}</p>{% endif %}
+    </aside>
+    {%- endif %}
+  </div>
+</section>
+
+{%- if hm_feat.size > 0 %}
+<section class="wrap block" aria-labelledby="destaques">
+  <h2 id="destaques" class="section-title">Destaques</h2>
+  <div class="feature-grid">
+    {%- for hf in hm_feat limit: hm_feat_n %}{% include post_card.html doc=hf variant="feature" %}{% endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="wrap block" aria-labelledby="recentes">
+  <div class="section-head">
+    <h2 id="recentes" class="section-title">Publicações recentes</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">Ver tudo {% include icon.html name="arrow-right" %}</a>
+  </div>
+  {% include post_list.html docs=hm_all limit=hm_recent_n %}
+</section>
+
+<section class="wrap block" aria-labelledby="secoes">
+  <h2 id="secoes" class="section-title">Explore por tipo</h2>
+  <div class="section-grid">
+    {%- for s in site.data.sections %}
+      {%- assign s_count = hm_all | where: "collection", s[0] | size -%}
+      <a class="section-card type-{{ s[0] }}" href="{{ s[1].url | relative_url }}">
+        <span class="section-card-name">{{ s[1].name }}</span>
+        <span class="section-card-desc">{{ s[1].description }}</span>
+        <span class="section-card-count">{{ s_count }} {% if s_count == 1 %}publicação{% else %}publicações{% endif %}</span>
+      </a>
+    {%- endfor %}
+  </div>
+</section>

@@ -1,0 +1,31 @@
+// Blocos de destaque. Em Markdown:
+//     > Texto do aviso.
+//     {: .tip }            (.note | .tip | .warning | .danger)
+// Rótulo personalizado:   {: .tip data-label="Atalho" }
+.prose blockquote.note, .prose blockquote.tip, .prose blockquote.warning, .prose blockquote.danger,
+.callout {
+  --c: var(--note); --c-bg: var(--note-bg);
+  position: relative; margin: 1.8rem 0; padding: 1rem 1.2rem 1rem 1.3rem;
+  border: 1px dotted var(--line-strong); border-left: 2px solid var(--c); border-radius: 0;
+  background: var(--c-bg); font-family: $font-sans; font-size: 0.86rem; line-height: 1.65; font-style: normal;
+  color: var(--text);
+
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+  p { margin: 0.6em 0; }
+
+  &::before {
+    @include mono-label;
+    display: block; margin-bottom: 0.35rem; font-size: 0.68rem; color: var(--c);
+  }
+}
+.prose blockquote.note::before { content: "Nota"; }
+.prose blockquote.tip { --c: var(--tip); --c-bg: var(--tip-bg); &::before { content: "Dica"; } }
+.prose blockquote.warning, .callout.warning { --c: var(--warning); --c-bg: var(--warning-bg); }
+.prose blockquote.warning::before { content: "Atenção"; }
+.prose blockquote.danger { --c: var(--danger); --c-bg: var(--danger-bg); &::before { content: "Perigo"; } }
+.prose blockquote[data-label]::before { content: attr(data-label); }
+
+.callout.ethics::before { content: "Uso ético"; }
+.callout.ethics { margin-top: 3rem; }
+.callout.ethics p strong:first-child { display: none; }

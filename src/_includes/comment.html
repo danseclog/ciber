@@ -1,0 +1,12 @@
+{%- comment -%} Comentários via Giscus (GitHub Discussions). Só aparece se _config.yml → giscus estiver preenchido. {%- endcomment -%}
+{%- if site.giscus.repo.size > 0 and site.giscus.repo_id.size > 0 and page.comments != false -%}
+<section class="comments" id="comentarios" aria-labelledby="comentarios-titulo">
+  <h2 id="comentarios-titulo" class="section-title">Comentários</h2>
+  <div id="giscus-host"
+       data-repo="{{ site.giscus.repo }}"
+       data-repo-id="{{ site.giscus.repo_id }}"
+       data-category="{{ site.giscus.category }}"
+       data-category-id="{{ site.giscus.category_id }}"></div>
+  <noscript>Ative o JavaScript para ver e enviar comentários.</noscript>
+</section>
+{%- endif -%}

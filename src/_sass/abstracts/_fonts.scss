@@ -1,0 +1,18 @@
+// Fira Code auto-hospedada (a mesma família do tema original), subconjunto "latin".
+@mixin face($file, $weight) {
+  @font-face {
+    font-family: "Fira Code";
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("../fonts/#{$file}.woff2") format("woff2");
+  }
+}
+@include face("fira-code-latin-400-normal", 400);
+@include face("fira-code-latin-500-normal", 500);
+@include face("fira-code-latin-700-normal", 700);
+
+$font-mono: "Fira Code", "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+// O site inteiro é monoespaçado, como no tema original.
+$font-serif: $font-mono;
+$font-sans: $font-mono;

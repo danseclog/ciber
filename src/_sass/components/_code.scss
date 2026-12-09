@@ -1,0 +1,46 @@
+// Blocos de código (Rouge gera div.highlighter-rouge > div.highlight > pre > code)
+.prose pre, .prose div.highlighter-rouge {
+  font-family: $font-mono;
+}
+.prose div.highlighter-rouge {
+  position: relative; margin: 1.7rem 0;
+  border: 1px solid var(--line-strong); background: var(--code-bg); overflow: hidden;
+
+  .highlight { margin: 0; background: transparent; }
+  pre {
+    margin: 0; padding: 1.05rem 1.2rem; overflow-x: auto; tab-size: 4;
+    font-size: 0.82rem; line-height: 1.7; color: var(--text); background: transparent; font-variant-ligatures: none;
+    -webkit-text-size-adjust: none;
+  }
+  pre code { font: inherit; padding: 0; border: 0; background: none; color: inherit; border-radius: 0; }
+}
+// Bloco sem realce (indentação ou ``` sem linguagem)
+.prose pre:not(.highlight) {
+  margin: 1.7rem 0; padding: 1.05rem 1.2rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.7;
+  border: 1px solid var(--line-strong); background: var(--code-bg);
+  code { font: inherit; padding: 0; border: 0; background: none; }
+}
+
+.code-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.3rem 0.45rem 0.3rem 1.2rem; border-bottom: 1px dotted var(--line-strong); background: var(--code-head-bg);
+}
+.code-lang { @include mono-label; font-size: 0.66rem; color: var(--muted); }
+
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.65rem;
+  font-family: $font-mono; font-size: 0.72rem; color: var(--text-soft);
+  background: transparent; border: 1px solid transparent; border-radius: 0; cursor: pointer;
+  .icon { width: 14px; height: 14px; }
+  .when-copied { display: none; }
+  &:hover { color: var(--text); border-color: var(--line-strong); }
+  &.is-copied { color: var(--tip); .when-copied { display: inline-flex; align-items: center; gap: 0.45rem; } .when-copy { display: none; } }
+}
+.when-copy { display: inline-flex; align-items: center; gap: 0.45rem; }
+
+// Diagramas e fórmulas carregados sob demanda
+.mermaid {
+  display: flex; justify-content: center; margin: 1.8rem 0; padding: 1rem; overflow-x: auto;
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 0;
+}
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
