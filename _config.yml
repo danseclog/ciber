@@ -105,7 +105,7 @@ sass:
 
 # Fundo animado (chuva de caracteres, discreta). Desligue com  rain: false
 rain       : true
-rain_chars : "0123456789ABCDEF"
+rain_chars : "0123456789ABCDEFG!@#$%"
 
 # Imagens dos artigos: coloque em /images e use  {{ site.img | relative_url }}/arquivo.png
 img          : /images
