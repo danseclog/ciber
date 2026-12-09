@@ -20,8 +20,8 @@ timezone     : America/Sao_Paulo                  # evita post "no futuro" por c
 #        url: "https://SEU-USUARIO.github.io"   e   baseurl: ""
 #  - Site de projeto (repositório qualquer-nome):
 #        url: "https://SEU-USUARIO.github.io"   e   baseurl: "/qualquer-nome"
-url          : "https://SEU-USUARIO.github.io"    # >>> EDITE <<<
-baseurl      : ""                                 # >>> EDITE <<<
+url          : "https://danseclog.github.io"    # >>> EDITE <<<
+baseurl      : "/ciber"                                 # >>> EDITE <<<
 
 markdown     : kramdown
 permalink    : /blog/:title/                      # URL dos artigos do tipo "post"
