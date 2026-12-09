@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark">{% include logo.html %}</span>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      <p>{{ site.tagline }}</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Seções">
+      <h2>Explorar</h2>
+      <ul>
+        {%- for item in site.data.navigation -%}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor -%}
+        <li><a href="{{ '/tags/' | relative_url }}">Tags e categorias</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2>Contato</h2>
+      <ul class="social">
+        {%- if site.github.size > 0 -%}
+        <li><a href="https://github.com/{{ site.github }}" rel="me noopener">{% include icon.html name="github" %}<span>GitHub</span></a></li>
+        {%- endif -%}
+        {%- if site.linkedin.size > 0 -%}
+        <li><a href="https://www.linkedin.com/in/{{ site.linkedin }}" rel="me noopener">{% include icon.html name="linkedin" %}<span>LinkedIn</span></a></li>
+        {%- endif -%}
+        {%- if site.mastodon.size > 0 -%}
+        <li><a href="{{ site.mastodon }}" rel="me noopener">{% include icon.html name="link" %}<span>Mastodon</span></a></li>
+        {%- endif -%}
+        {%- if site.email.size > 0 -%}
+        <li><a href="mailto:{{ site.email }}">{% include icon.html name="mail" %}<span>E-mail</span></a></li>
+        {%- endif -%}
+        <li><a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}<span>RSS</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {{ site.time | date: "%Y" }} {{ site.owner }}</p>
+  </div>
+</footer>

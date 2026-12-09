@@ -1,0 +1,17 @@
+.site-footer { margin-top: 3rem; padding: 2rem 0 1.25rem; border-top: 1px dotted var(--line-strong); }
+.footer-grid {
+  display: grid; gap: 1.75rem; grid-template-columns: 1fr;
+  @include up($bp-md) { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+.footer-about p { margin: 0.7rem 0 0; max-width: 24rem; color: var(--text-soft); font-size: 0.82rem; }
+.footer-col {
+  h2 { @include mono-label; margin: 0 0 0.8rem; color: var(--heading); font-weight: 400; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0.4rem 0; }
+  a { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: var(--text-soft); text-decoration: none; }
+  a:hover { color: var(--hover); }
+}
+.footer-base {
+  margin-top: 1.75rem; padding-top: 1rem; border-top: 1px dotted var(--line-strong);
+  p { margin: 0; font-size: 0.72rem; color: var(--muted); }
+}

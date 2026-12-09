@@ -1,0 +1,35 @@
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }}, página inicial">
+      <span class="brand-mark">{% include logo.html %}</span>
+      <span class="brand-name">{{ site.title }}</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul>
+        {%- for item in site.data.navigation -%}
+          {%- assign nav_active = false -%}
+          {%- if page.url == item.url -%}{%- assign nav_active = true -%}
+          {%- elsif item.url != '/' and page.url contains item.url -%}{%- assign nav_active = true -%}
+          {%- endif -%}
+          <li><a href="{{ item.url | relative_url }}"{% if nav_active %} class="is-active" aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-btn" href="{{ '/blog/?foco=busca' | relative_url }}" aria-label="Buscar nas publicações" title="Buscar">{% include icon.html name="search" %}</a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar entre tema escuro e claro" title="Alternar tema">
+        <span class="when-dark">{% include icon.html name="sun" %}</span>
+        <span class="when-light">{% include icon.html name="moon" %}</span>
+      </button>
+      <button class="icon-btn max-toggle" id="max-toggle" type="button" aria-pressed="false" aria-label="Alternar largura total da janela" title="Maximizar / restaurar">{% include icon.html name="maximize" %}</button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span class="when-closed">{% include icon.html name="menu" %}</span>
+        <span class="when-open">{% include icon.html name="close" %}</span>
+      </button>
+    </div>
+  </div>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+</header>
