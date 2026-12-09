@@ -27,13 +27,13 @@ markdown     : kramdown
 permalink    : /blog/:title/                      # URL dos artigos do tipo "post"
 
 # 2. Redes e contato (deixe vazio para não aparecer no rodapé) ---------------
-email        : ""                                 # ex.: voce@exemplo.com
-github       : ""                                 # só o usuário, ex.: "seu-usuario"
-linkedin     : ""                                 # só o trecho depois de /in/
-mastodon     : ""                                 # URL completa do perfil
+email        : "daniel@exemplo.com"                                 # ex.: voce@exemplo.com
+github       : "danseclog"                                 # só o usuário, ex.: "seu-usuario"
+linkedin     : "daniel"                                 # só o trecho depois de /in/
+mastodon     : "daniel"                                 # URL completa do perfil
 # Perfis de plataformas de estudo (aparecem na página Sobre, se preenchidos)
-hackthebox   : ""                                 # ID do perfil público
-tryhackme    : ""                                 # usuário
+hackthebox   : "daniel"                                 # ID do perfil público
+tryhackme    : "daniel"                                 # usuário
 
 # 3. Tipos de publicação (coleções) ------------------------------------------
 # Cada tipo é uma pasta em collections/_NOME/. Basta criar um .md lá dentro.
