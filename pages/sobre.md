@@ -13,7 +13,7 @@ Criei este blog para documentar esse processo e compartilhar o que venho aprende
 
 A ideia é manter um espaço de consulta e aprendizado, tanto para mim quanto para outras pessoas que também estão começando. Não tenho a pretensão de apresentar respostas definitivas, mas de compartilhar conhecimentos à medida que os desenvolvo.
 
-PSe encontrar algum erro ou tiver uma sugestão, fique à vontade para entrar em contato. Estou sempre disposto a corrigir, aprender e melhorar o conteúdo.([contato](#contato))
+Se encontrar algum erro ou tiver uma sugestão, fique à vontade para entrar em contato. Estou sempre disposto a corrigir, aprender e melhorar o conteúdo.([contato](#contato))
 
 ## Como eu trabalho
 
@@ -41,4 +41,4 @@ PSe encontrar algum erro ou tiver uma sugestão, fique à vontade para entrar em
 {% endif %}{% if site.hackthebox.size > 0 %}- Hack The Box: [perfil](https://app.hackthebox.com/profile/{{ site.hackthebox }})
 {% endif %}{% if site.tryhackme.size > 0 %}- TryHackMe: [{{ site.tryhackme }}](https://tryhackme.com/p/{{ site.tryhackme }})
 {% endif %}
-[Preencha email, github ou linkedin no `_config.yml` e eles aparecem aqui.]
+
