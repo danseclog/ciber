@@ -76,7 +76,7 @@
     var chars = (rain.getAttribute('data-chars') || '01').split('');
 
     // Textos adicionais que entram no sorteio junto com os caracteres base
-    var extraWords = ['exemplo', '7687exemplo'];
+    var extraWords = ['segurança cibernética', 'cybersec'];
     var tokens = chars.concat(extraWords);
 
     var size = 14, drops = [], last = 0;
