@@ -1,4 +1,0 @@
-{%- comment -%} Data em português: {% include date.html date=page.date %} → <time>9 dez 2026</time> {%- endcomment -%}
-{%- assign dt_m = include.date | date: "%-m" | minus: 1 -%}
-{%- assign dt_names = "jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez" | split: "|" -%}
-<time datetime="{{ include.date | date_to_xmlschema }}">{{ include.date | date: "%-d" }} {{ dt_names[dt_m] }} {{ include.date | date: "%Y" }}</time>

@@ -1,8 +1,0 @@
-{%- comment -%} Lista de tags de um documento: {% include tags.html tags=page.tags %} {%- endcomment -%}
-{%- if include.tags and include.tags.size > 0 -%}
-<ul class="tag-list" aria-label="Tags">
-  {%- for tg in include.tags -%}
-  <li><a class="tag" href="{{ '/tags/' | relative_url }}#{{ tg | slugify: 'latin' }}">{{ tg }}</a></li>
-  {%- endfor -%}
-</ul>
-{%- endif -%}
