@@ -74,6 +74,11 @@
   if (rain && rain.getContext && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     var ctx = rain.getContext('2d');
     var chars = (rain.getAttribute('data-chars') || '01').split('');
+
+    // Textos adicionais que entram no sorteio junto com os caracteres base
+    var extraWords = ['exemplo', '7687exemplo'];
+    var tokens = chars.concat(extraWords);
+
     var size = 14, drops = [], last = 0;
     var resize = function () {
       rain.width = window.innerWidth; rain.height = window.innerHeight;
@@ -92,7 +97,8 @@
       ctx.fillStyle = '#2f9e3a';
       ctx.font = size + 'px "Fira Code", monospace';
       for (var i = 0; i < drops.length; i++) {
-        ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, drops[i] * size);
+        var token = tokens[Math.floor(Math.random() * tokens.length)];
+        ctx.fillText(token, i * size, drops[i] * size);
         if (drops[i] * size > rain.height && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
       }
