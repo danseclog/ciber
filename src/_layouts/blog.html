@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{%- assign blog_docs = site.documents | sort: "date" | reverse -%}
+{%- assign blog_cats = blog_docs | map: "category" | compact | uniq | sort -%}
+{%- assign blog_tags = blog_docs | map: "tags" | join: "," | split: "," | where_exp: "t", "t != ''" | uniq | sort -%}
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Todas as publicações</p>
+    <h1>{{ page.title | default: "Blog" }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </header>
+
+  <div class="filters" id="filters">
+    <label class="search" for="busca">
+      {% include icon.html name="search" %}
+      <span class="sr-only">Buscar</span>
+      <input id="busca" type="search" placeholder="Buscar por título, tag, plataforma…" autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="type-tabs" role="group" aria-label="Filtrar por tipo">
+      <button type="button" data-type="all" aria-pressed="true">Tudo <span class="count">{{ blog_docs.size }}</span></button>
+      {%- for s in site.data.sections %}
+        {%- assign s_count = blog_docs | where: "collection", s[0] | size -%}
+        <button type="button" data-type="{{ s[0] }}" aria-pressed="false">{{ s[1].name }} <span class="count">{{ s_count }}</span></button>
+      {%- endfor %}
+    </div>
+
+    <div class="selects">
+      <label>
+        <span>Categoria</span>
+        <select id="f-cat">
+          <option value="">Todas</option>
+          {%- for c in blog_cats %}<option value="{{ c | slugify: 'latin' }}">{{ c }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>
+        <span>Tag</span>
+        <select id="f-tag">
+          <option value="">Todas</option>
+          {%- for t in blog_tags %}<option value="{{ t | slugify: 'latin' }}">{{ t }}</option>{% endfor %}
+        </select>
+      </label>
+      <button type="button" class="link-btn" id="f-clear" hidden>Limpar filtros</button>
+    </div>
+  </div>
+
+  <p class="result-count" id="result-count" aria-live="polite">{{ blog_docs.size }} publicações</p>
+
+  <div class="entry-list" id="entries">
+    {%- for bd in blog_docs %}{% include post_card.html doc=bd filter=true %}{% endfor %}
+  </div>
+  <p class="empty" id="empty" hidden>Nenhuma publicação encontrada. Tente outros termos ou limpe os filtros.</p>
+  {%- if blog_docs.size == 0 %}<p class="empty">Ainda não há publicações.</p>{% endif %}
+</div>

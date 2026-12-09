@@ -1,0 +1,13 @@
+# Menu principal. `url` é relativo à raiz do site (o baseurl é aplicado sozinho).
+- title: Blog
+  url: /blog/
+- title: Write-ups
+  url: /writeups/
+- title: Fundamentos
+  url: /fundamentos/
+- title: Tutoriais
+  url: /tutoriais/
+- title: Segurança digital
+  url: /seguranca-digital/
+- title: Sobre
+  url: /sobre/

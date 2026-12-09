@@ -1,0 +1,59 @@
+// Barra de ferramentas no topo da janela
+.site-header {
+  position: sticky; top: 0; z-index: 50; background: var(--header-bg);
+  border-bottom: 1px solid var(--line-strong);
+}
+.header-inner { display: flex; align-items: center; gap: 1.25rem; height: $header-h; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
+  font-size: 0.85rem; font-weight: 500; color: var(--accent); text-decoration: none;
+  &:hover { color: var(--hover); }
+  .brand-mark { display: grid; color: var(--heading); }
+  .logo { width: 22px; height: 22px; }
+}
+
+.site-nav {
+  ul { display: flex; gap: 0.1rem; list-style: none; margin: 0; padding: 0; }
+  a {
+    position: relative; display: block; padding: 0.3rem 0.6rem; font-size: 0.8rem;
+    color: var(--text-soft); text-decoration: none;
+    &:hover { color: var(--hover); }
+    &.is-active { color: var(--accent); }
+    &.is-active::after {
+      content: ""; position: absolute; left: 0.6rem; right: 0.6rem; bottom: -0.2rem; border-bottom: 1px dotted var(--accent);
+    }
+  }
+}
+
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 0.1rem; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem;
+  background: transparent; border: 0; cursor: pointer; color: var(--accent); text-decoration: none;
+  &:hover { color: var(--hover); background: var(--accent-soft); }
+}
+.icon-btn > span { display: inline-grid; place-items: center; }
+.icon-btn > span.when-open { display: none; }
+:root[data-theme="dark"] .icon-btn > span.when-light, :root[data-theme="light"] .icon-btn > span.when-dark { display: none; }
+.nav-toggle { display: none; }
+.max-toggle { display: none; }
+@media (min-width: 1001px) { .max-toggle { display: inline-grid; } }
+
+.read-progress {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 0;
+  background: var(--accent); transition: width 0.1s linear;
+}
+
+@include down($bp-lg) {
+  .nav-toggle { display: inline-grid; }
+  .site-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bg); border-bottom: 1px solid var(--line-strong); padding: 0.4rem 1.25rem 0.8rem;
+    ul { flex-direction: column; gap: 0; }
+    a { padding: 0.7rem 0.25rem; font-size: 0.9rem; border-bottom: 1px dotted var(--line-strong); }
+    a.is-active::after { display: none; }
+  }
+  .nav-open .site-nav { display: block; }
+  .nav-open .icon-btn > span.when-open { display: inline-grid; }
+  .nav-open .icon-btn > span.when-closed { display: none; }
+}

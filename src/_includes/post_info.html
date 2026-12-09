@@ -1,0 +1,9 @@
+{%- comment -%} Linha de metadados do cabeçalho de uma publicação (tipo, data, leitura, categoria) {%- endcomment -%}
+{%- assign pi_sec = site.data.sections[page.collection] -%}
+<p class="post-info">
+  {%- if pi_sec %}<a class="chip type-{{ page.collection }}" href="{{ pi_sec.url | relative_url }}">{{ pi_sec.singular }}</a>{% endif -%}
+  {%- if page.category %}<a class="post-info-item" href="{{ '/blog/' | relative_url }}?cat={{ page.category | slugify: 'latin' }}">{{ page.category }}</a>{% endif -%}
+  <span class="post-info-item">{% include date.html date=page.date %}</span>
+  {%- if page.last_modified_at %}<span class="post-info-item">atualizado em {% include date.html date=page.last_modified_at %}</span>{% endif -%}
+  <span class="post-info-item">{% include icon.html name="clock" %}{% include reading_time.html content=content %}</span>
+</p>

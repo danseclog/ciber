@@ -1,0 +1,10 @@
+.prose details {
+  margin: 1.5rem 0; border: 1px solid var(--line); border-radius: 0; background: var(--bg-elev);
+  font-family: $font-sans; font-size: 0.97rem;
+  summary { padding: 0.8rem 1.1rem; cursor: pointer; font-weight: 500; }
+  summary:hover { color: var(--accent); }
+  &[open] summary { border-bottom: 1px solid var(--line); }
+  > :not(summary) { margin-inline: 1.1rem; }
+  > :last-child { margin-bottom: 1.1rem; }
+  > summary + * { margin-top: 1rem; }
+}

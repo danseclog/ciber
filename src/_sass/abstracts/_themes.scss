@@ -1,0 +1,113 @@
+// =============================================================================
+//  Paleta (herdada do tema original: preto + verde, com laranja no hover).
+//  Para mudar a cor principal do site inteiro, troque --accent nos dois temas.
+// =============================================================================
+
+// Tema escuro (padrão)
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050805;
+  --window-bg: rgba(0, 0, 0, 0.86);
+  --bg-elev: #0a100a;
+  --bg-sunken: #000000;
+  --line: #17341a;
+  --line-strong: #2a6a30;
+  --text: #c2e6c5;
+  --text-soft: #94bb98;
+  --muted: #6c936f;
+  --heading: #d2cccc;
+  --strong: #f8ca00;
+  --link: #6fd6ff;
+  --hover: #FFFFFF;
+
+  --accent: #0fca1c;
+  --accent-ink: #001a02;
+  --accent-soft: rgba(15, 202, 28, 0.1);
+  --accent-line: rgba(15, 202, 28, 0.45);
+
+  --header-bg: rgba(0, 0, 0, 0.92);
+  --grid-dot: rgba(15, 202, 28, 0.08);
+  --code-bg: #000000;
+  --code-head-bg: #070d07;
+  --code-inline-bg: #0b140b;
+  --code-inline: #a5dff9;
+
+  --note: #4ef9ff;     --note-bg: rgba(78, 249, 255, 0.06);
+  --tip: #7cfa7c;      --tip-bg: rgba(124, 250, 124, 0.06);
+  --warning: #f6c113;  --warning-bg: rgba(246, 193, 19, 0.07);
+  --danger: #f9320c;   --danger-bg: rgba(249, 50, 12, 0.08);
+
+  --t-posts: #d2cccc;
+  --t-writeups: #e97f02;
+  --t-fundamentos: #4ef9ff;
+  --t-tutoriais: #f6c113;
+  --t-seguranca_digital: #7cfa7c;
+
+  --syn-comment: #5f8a63;
+  --syn-keyword: #e97f02;
+  --syn-string: #7cfa7c;
+  --syn-number: #f6c113;
+  --syn-func: #4ef9ff;
+  --syn-builtin: #cf46cf;
+  --syn-const: #fab1ce;
+  --syn-op: #a5dff9;
+  --syn-tag: #f9320c;
+  --syn-attr: #f6c113;
+  --syn-del-bg: rgba(249, 50, 12, 0.16);
+  --syn-ins-bg: rgba(124, 250, 124, 0.14);
+}
+
+// Tema claro
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f7;
+  --window-bg: rgba(255, 255, 255, 0.96);
+  --bg-elev: #ffffff;
+  --bg-sunken: #e8ecf0;
+  --line: #d5dbe2;
+  --line-strong: #9aa6b2;
+  --text: #14202b;
+  --text-soft: #38485a;
+  --muted: #5e6e7f;
+  --heading: #0c1722;
+  --strong: #3730a3;
+  --link: #0b5fa5;
+  --hover: #9d174d;
+
+  --accent: #0a7d3a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(10, 125, 58, 0.08);
+  --accent-line: rgba(10, 125, 58, 0.4);
+
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --grid-dot: rgba(10, 125, 58, 0.12);
+  --code-bg: #f8fafb;
+  --code-head-bg: #eef1f4;
+  --code-inline-bg: #e9eef2;
+  --code-inline: #0b4f8a;
+
+  --note: #0b5fa5;     --note-bg: rgba(11, 95, 165, 0.06);
+  --tip: #0a7d3a;      --tip-bg: rgba(10, 125, 58, 0.07);
+  --warning: #8a6500;  --warning-bg: rgba(138, 101, 0, 0.08);
+  --danger: #b3122b;   --danger-bg: rgba(179, 18, 43, 0.07);
+
+  --t-posts: #4b5b6b;
+  --t-writeups: #9d174d;
+  --t-fundamentos: #0b5fa5;
+  --t-tutoriais: #6d28d9;
+  --t-seguranca_digital: #0a7d3a;
+
+  --syn-comment: #64748b;
+  --syn-keyword: #9d174d;
+  --syn-string: #0a7d3a;
+  --syn-number: #6d28d9;
+  --syn-func: #0b5fa5;
+  --syn-builtin: #0e7490;
+  --syn-const: #b3122b;
+  --syn-op: #38485a;
+  --syn-tag: #b3122b;
+  --syn-attr: #6d28d9;
+  --syn-del-bg: rgba(179, 18, 43, 0.12);
+  --syn-ins-bg: rgba(10, 125, 58, 0.14);
+}
