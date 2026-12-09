@@ -1,0 +1,31 @@
+// Home
+.hero {
+  position: relative; padding: clamp(3rem, 8vw, 6rem) 0 2.5rem; overflow: hidden;
+  &::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 90%);
+  }
+  .wrap { position: relative; }
+}
+.hero-grid {
+  display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); align-items: end;
+  @include up($bp-lg) { grid-template-columns: minmax(0, 1.6fr) minmax(17rem, 1fr); gap: 4rem; }
+}
+.hero h1 {
+  margin: 0; max-width: 24ch; font-family: $font-serif; font-weight: 600;
+  font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.08; letter-spacing: -0.025em;
+}
+.hero .lead { margin: 1.4rem 0 0; font-size: 1.25rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; }
+
+.now {
+  padding: 1.3rem 1.5rem; border: 1px solid var(--line); border-radius: $radius; background: var(--bg-elev);
+  .now-title { @include mono-label; display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem; color: var(--muted); }
+  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0.65rem 0; border-top: 1px dashed var(--line); font-size: 0.95rem; color: var(--text-soft); }
+  .now-foot { margin: 0.4rem 0 0; font-family: $font-mono; font-size: 0.7rem; color: var(--muted); }
+}

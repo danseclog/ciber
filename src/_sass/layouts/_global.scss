@@ -1,0 +1,84 @@
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @include up($bp-md) { padding-inline: 2rem; }
+}
+.wrap-narrow { max-width: 50rem; }
+
+.page-head {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 2rem;
+
+  h1 {
+    margin: 0;
+    font-family: $font-serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  .lead { margin: 1rem 0 0; }
+}
+
+.eyebrow {
+  @include mono-label;
+  margin: 0 0 0.85rem;
+  color: var(--accent);
+}
+
+.lead {
+  font-family: $font-serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+  max-width: 42rem;
+}
+
+.page-head-meta {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 1.3rem 0 0;
+  font-family: $font-mono; font-size: 0.78rem; color: var(--muted);
+  a { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-soft); }
+  a:hover { color: var(--accent); }
+}
+
+.section-title {
+  @include mono-label;
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 0 0.6rem; color: var(--muted);
+  &::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+}
+.section-head {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 0.6rem;
+  .section-title { flex: 1; margin: 0; }
+  .more {
+    display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--text-soft); text-decoration: none;
+    &:hover { color: var(--accent); }
+  }
+}
+
+.block { padding-block: 2rem; }
+.empty {
+  margin: 2rem 0; padding: 2rem; text-align: center; color: var(--text-soft);
+  border: 1px dashed var(--line-strong); border-radius: $radius;
+}
+.muted { color: var(--muted); }
+.count { font-family: $font-mono; font-size: 0.7rem; color: var(--muted); }
+
+// Botões
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 1.1rem; border: 1px solid var(--line-strong); border-radius: $radius-sm;
+  background: transparent; color: var(--text); font-size: 0.92rem; font-weight: 500;
+  text-decoration: none; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  &:hover { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+}
+.btn-primary {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+  &:hover { background: var(--accent); color: var(--accent-ink); filter: brightness(1.08); }
+}
+.link-btn {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--accent); font-size: 0.85rem; text-decoration: underline; text-underline-offset: 0.2em;
+}

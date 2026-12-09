@@ -1,0 +1,65 @@
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; gap: 1.5rem; height: $header-h; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  font-weight: 600; font-size: 1rem; letter-spacing: -0.01em;
+  color: var(--text); text-decoration: none; white-space: nowrap;
+  &:hover { color: var(--text); }
+  .brand-mark { display: grid; color: var(--text); transition: transform 0.4s $ease; }
+  &:hover .brand-mark { transform: rotate(90deg); }
+}
+
+.site-nav {
+  ul { display: flex; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
+  a {
+    position: relative; display: block; padding: 0.45rem 0.7rem;
+    font-size: 0.9rem; color: var(--text-soft); text-decoration: none; border-radius: 6px;
+    transition: color 0.15s;
+    &:hover { color: var(--text); }
+    &.is-active { color: var(--text); }
+    &.is-active::after {
+      content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: -0.78rem;
+      height: 2px; background: var(--accent);
+    }
+  }
+}
+
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  background: transparent; border: 0; border-radius: $radius-sm; cursor: pointer;
+  color: var(--text-soft); text-decoration: none;
+  &:hover { color: var(--text); background: var(--bg-elev); }
+}
+:root[data-theme="dark"] .when-light, :root[data-theme="light"] .when-dark { display: none; }
+.icon-btn > span { display: inline-grid; place-items: center; }
+.nav-toggle { display: none; }
+.when-open { display: none; }
+
+.read-progress {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 0;
+  background: var(--accent); transition: width 0.1s linear;
+}
+
+// Mobile: menu em painel
+@include down($bp-lg) {
+  .nav-toggle { display: inline-grid; }
+  .site-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.5rem 1.25rem 1rem;
+    ul { flex-direction: column; gap: 0; }
+    a { padding: 0.8rem 0.25rem; font-size: 1rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    a.is-active::after { display: none; }
+    a.is-active { color: var(--accent); }
+  }
+  .nav-open .site-nav { display: block; }
+  .nav-open .when-open { display: inline; }
+  .nav-open .when-closed { display: none; }
+}

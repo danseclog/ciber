@@ -1,0 +1,25 @@
+// Fontes auto-hospedadas (sem requisições a terceiros). Subconjunto "latin",
+// que cobre todo o português. Licenças em src/assets/fonts/LICENSE-*.txt
+@mixin face($family, $file, $weight, $style: normal) {
+  @font-face {
+    font-family: $family;
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("../fonts/#{$file}.woff2") format("woff2");
+  }
+}
+
+@include face("Source Serif 4", "source-serif-4-latin-400-normal", 400);
+@include face("Source Serif 4", "source-serif-4-latin-400-italic", 400, italic);
+@include face("Source Serif 4", "source-serif-4-latin-600-normal", 600);
+@include face("Source Serif 4", "source-serif-4-latin-600-italic", 600, italic);
+@include face("IBM Plex Sans", "ibm-plex-sans-latin-400-normal", 400);
+@include face("IBM Plex Sans", "ibm-plex-sans-latin-500-normal", 500);
+@include face("IBM Plex Sans", "ibm-plex-sans-latin-600-normal", 600);
+@include face("IBM Plex Mono", "ibm-plex-mono-latin-400-normal", 400);
+@include face("IBM Plex Mono", "ibm-plex-mono-latin-500-normal", 500);
+
+$font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+$font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;

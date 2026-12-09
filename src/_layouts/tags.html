@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{%- comment -%} Índice de tags e categorias, 100% renderizado no build (funciona sem JavaScript). {%- endcomment -%}
+{%- assign tg_docs = site.documents | sort: "date" | reverse -%}
+{%- assign tg_cats = tg_docs | map: "category" | compact | uniq | sort -%}
+{%- assign tg_tags = tg_docs | map: "tags" | join: "," | split: "," | where_exp: "t", "t != ''" | uniq | sort -%}
+<div class="wrap wrap-narrow">
+  <header class="page-head">
+    <p class="eyebrow">Índice</p>
+    <h1>{{ page.title | default: "Tags e categorias" }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </header>
+
+  <nav class="tag-cloud" aria-label="Todas as tags">
+    {%- for t in tg_tags %}
+      {%- assign t_count = tg_docs | where_exp: "d", "d.tags contains t" | size -%}
+      <a class="tag" href="#{{ t | slugify: 'latin' }}">{{ t }} <span class="count">{{ t_count }}</span></a>
+    {%- endfor %}
+  </nav>
+
+  <section aria-labelledby="por-categoria">
+    <h2 id="por-categoria" class="section-title">Por categoria</h2>
+    {%- for c in tg_cats %}
+    <div class="group" id="cat-{{ c | slugify: 'latin' }}">
+      <h3>{{ c }}</h3>
+      <ul class="plain-list">
+        {%- for d in tg_docs %}{% if d.category == c %}
+        <li><a href="{{ d.url | relative_url }}">{{ d.title }}</a> <span class="muted">· {{ site.data.sections[d.collection].singular }}</span></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section aria-labelledby="por-tag">
+    <h2 id="por-tag" class="section-title">Por tag</h2>
+    {%- for t in tg_tags %}
+    <div class="group" id="{{ t | slugify: 'latin' }}">
+      <h3><span class="hash">#</span>{{ t }}</h3>
+      <ul class="plain-list">
+        {%- for d in tg_docs %}{% if d.tags contains t %}
+        <li><a href="{{ d.url | relative_url }}">{{ d.title }}</a> <span class="muted">· {{ site.data.sections[d.collection].singular }}</span></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+</div>

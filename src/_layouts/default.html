@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+{% include head.html %}
+<body class="{{ page.body_class }}">
+  <script>document.documentElement.classList.add('js');</script>
+  {% include header.html %}
+  <main id="conteudo" class="site-main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,59 @@
+// Linhas editoriais e cartões de destaque
+.entry-list { display: flex; flex-direction: column; }
+
+.entry {
+  position: relative; padding: 1.5rem 0; border-bottom: 1px solid var(--line);
+  &:last-child { border-bottom: 0; }
+
+  .entry-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 0.65rem; margin-bottom: 0.55rem; }
+  .entry-date { font-family: $font-mono; font-size: 0.75rem; color: var(--muted); }
+
+  .entry-title {
+    margin: 0; font-family: $font-serif; font-weight: 600;
+    font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.01em;
+    a { color: var(--text); text-decoration: none; transition: color 0.15s; }
+    // O link cobre o cartão inteiro (área de clique maior, sem aninhar links)
+    a::after { content: ""; position: absolute; inset: 0; }
+  }
+  &:hover .entry-title a { color: var(--accent); }
+
+  .entry-desc { margin: 0.5rem 0 0; max-width: 46rem; color: var(--text-soft); font-size: 0.97rem; }
+
+  .entry-meta {
+    display: flex; flex-wrap: wrap; margin: 0.8rem 0 0;
+    font-family: $font-mono; font-size: 0.72rem; color: var(--muted);
+    span + span::before { content: "·"; margin: 0 0.55rem; }
+  }
+}
+
+.feature-grid {
+  display: grid; gap: 1rem; grid-template-columns: 1fr;
+  @include up($bp-md) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.entry-feature {
+  padding: 1.4rem; border: 1px solid var(--line); border-radius: $radius;
+  background: var(--bg-elev); transition: border-color 0.15s, transform 0.15s;
+  display: flex; flex-direction: column;
+  &:last-child { border-bottom: 1px solid var(--line); }
+  &:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+  .entry-title { font-size: 1.3rem; }
+  .entry-meta { margin-top: auto; padding-top: 1rem; }
+}
+
+// Seção: grade de tipos na home
+.section-grid {
+  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.section-card {
+  display: flex; flex-direction: column; gap: 0.55rem; padding: 1.3rem;
+  border: 1px solid var(--line); border-radius: $radius; background: var(--bg-elev);
+  text-decoration: none; color: var(--text); transition: border-color 0.15s, transform 0.15s;
+  &:hover { color: var(--text); border-color: var(--type-color); transform: translateY(-2px); }
+
+  .section-card-name {
+    display: flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 1.05rem;
+    &::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--type-color); }
+  }
+  .section-card-desc { font-size: 0.9rem; color: var(--text-soft); }
+  .section-card-count { margin-top: auto; padding-top: 0.5rem; font-family: $font-mono; font-size: 0.72rem; color: var(--muted); }
+}

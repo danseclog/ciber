@@ -1,0 +1,20 @@
+.site-footer {
+  margin-top: 5rem; padding: 3rem 0 2rem; border-top: 1px solid var(--line);
+  background: var(--bg-sunken);
+}
+.footer-grid {
+  display: grid; gap: 2rem; grid-template-columns: 1fr;
+  @include up($bp-md) { grid-template-columns: 1.6fr 1fr 1fr; }
+}
+.footer-about p { margin: 0.8rem 0 0; max-width: 24rem; color: var(--text-soft); font-size: 0.92rem; }
+.footer-col {
+  h2 { @include mono-label; margin: 0 0 1rem; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0.5rem 0; }
+  a { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.92rem; color: var(--text-soft); text-decoration: none; }
+  a:hover { color: var(--accent); }
+}
+.footer-base {
+  margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+  p { margin: 0; font-size: 0.8rem; color: var(--muted); max-width: 46rem; }
+}

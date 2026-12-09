@@ -1,0 +1,35 @@
+// Chips de tipo / dificuldade e linha de metadados
+.type-posts { --type-color: var(--t-posts); }
+.type-writeups { --type-color: var(--t-writeups); }
+.type-fundamentos { --type-color: var(--t-fundamentos); }
+.type-tutoriais { --type-color: var(--t-tutoriais); }
+.type-seguranca_digital { --type-color: var(--t-seguranca_digital); }
+
+.chip {
+  @include mono-label;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.22rem 0.6rem; font-size: 0.66rem; line-height: 1.3;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  color: var(--text-soft); text-decoration: none; white-space: nowrap;
+
+  &[class*="type-"]::before {
+    content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--type-color);
+  }
+}
+a.chip:hover { border-color: var(--type-color, var(--accent)); color: var(--text); }
+
+.diff { border-color: transparent; background: var(--bg-sunken); }
+.diff-facil, .diff-easy { color: var(--tip); background: var(--tip-bg); }
+.diff-media, .diff-medium { color: var(--warning); background: var(--warning-bg); }
+.diff-dificil, .diff-hard { color: var(--danger); background: var(--danger-bg); }
+.diff-insana, .diff-insane { color: var(--syn-builtin); background: rgba(160, 120, 240, 0.12); }
+
+.post-info {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem;
+  margin: 1.4rem 0 0; font-family: $font-mono; font-size: 0.76rem; color: var(--muted);
+}
+.post-info-item {
+  display: inline-flex; align-items: center; gap: 0.4rem; color: inherit; text-decoration: none;
+  .icon { width: 14px; height: 14px; }
+}
+a.post-info-item:hover { color: var(--accent); }

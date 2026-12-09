@@ -1,0 +1,12 @@
+{%- comment -%}
+  Lista de publicações em linhas editoriais.
+    docs  — lista de documentos (obrigatório)
+    limit — máximo de itens (opcional)
+{%- endcomment -%}
+<div class="entry-list">
+  {%- if include.limit -%}
+    {%- for pl in include.docs limit: include.limit -%}{% include post_card.html doc=pl %}{%- endfor -%}
+  {%- else -%}
+    {%- for pl in include.docs -%}{% include post_card.html doc=pl %}{%- endfor -%}
+  {%- endif -%}
+</div>

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Item de lista de publicações.
+    doc      — o documento (obrigatório)
+    variant  — "feature" (destaque grande) | vazio (linha editorial)
+    filter   — true para incluir data-* usados pela busca/filtros do Blog
+{%- endcomment -%}
+{%- assign pc = include.doc -%}
+{%- assign pc_sec = site.data.sections[pc.collection] -%}
+{%- assign pc_desc = pc.description | default: pc.excerpt | strip_html | strip_newlines | truncate: 175 -%}
+{%- assign pc_tagstr = pc.tags | join: ' ' -%}
+<article class="entry{% if include.variant == 'feature' %} entry-feature{% endif %}"
+  {%- if include.filter %}
+  data-type="{{ pc.collection }}"
+  data-cat="{{ pc.category | slugify: 'latin' }}"
+  data-tags="{% for tg in pc.tags %}{{ tg | slugify: 'latin' }}{% unless forloop.last %} {% endunless %}{% endfor %}"
+  data-search="{{ pc.title | append: ' ' | append: pc_desc | append: ' ' | append: pc.category | append: ' ' | append: pc.platform | append: ' ' | append: pc_tagstr | downcase | escape }}"
+  {%- endif %}>
+  <div class="entry-top">
+    {%- if pc_sec %}<span class="chip type-{{ pc.collection }}">{{ pc_sec.singular }}</span>{% endif -%}
+    {%- if pc.difficulty %}<span class="chip diff diff-{{ pc.difficulty | slugify: 'latin' }}">{{ pc.difficulty }}</span>{% endif -%}
+    <span class="entry-date">{% include date.html date=pc.date %}</span>
+  </div>
+  <h3 class="entry-title"><a href="{{ pc.url | relative_url }}">{{ pc.title }}</a></h3>
+  {%- if pc_desc.size > 0 %}<p class="entry-desc">{{ pc_desc }}</p>{% endif %}
+  <p class="entry-meta">
+    {%- if pc.category %}<span>{{ pc.category }}</span>{% endif -%}
+    <span>{% include reading_time.html content=pc.content %}</span>
+    {%- if pc.platform %}<span>{{ pc.platform }}</span>{% endif -%}
+  </p>
+</article>
